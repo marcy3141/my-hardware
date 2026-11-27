@@ -226,5 +226,30 @@
     "f": "mwihf41q-1.webp"
    }
   ]
+ },
+ {
+  "id": "winfast-a6600gt-tdh",
+  "brand": "WinFast",
+  "model": "A6600GT TDH",
+  "chip": "NV43",
+  "vram": "128MB",
+  "core": 500,
+  "mem": 900,
+  "ramtype": "GDDR3",
+  "bus": "128bit",
+  "agpv": "AGP 1.5V",
+  "agpx": "8x",
+  "out": [
+   "VGA",
+   "DVI",
+   "S-VIDEO"
+  ],
+  "value": 4,
+  "perf": 4,
+  "notes": {
+   "it": "Ottima scheda. Edizione limitata su pcb nera per il ventesimo anniversario Leadtek. Probabilmente un pezzo raro.",
+   "en": "Great card. Limited edition for the 20th anniversary of Leadtek, on a black pcb. Probably quite rare."
+  },
+  "photos": []
  }
 ]
