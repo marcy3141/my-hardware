@@ -1060,6 +1060,13 @@
    "it": "Il meglio che può offrire il socket 462. Southbridge con nVidia Soundstorm. Seconda solamente alla A7N8X rev2.0 che tollera FSB400 nativamente, ma questa scheda li regge tranquillamente in overclock se dissipata attivamente sul Northbridge. Uno dei pezzi migliori della collezione.",
    "en": "The holy grail for socket 462. The southbridge has the nVidia Soundstorm audio. Only the A7N8X rev2.0 beats this board, with native FSB400 support, although this particular board can tolerate it with active cooling on the northbridge. One of the best pieces of the collection."
   },
-  "photos": []
+  "photos": [
+   {
+    "f": "mwzat01c-0.webp"
+   },
+   {
+    "f": "mwzat098-1.webp"
+   }
+  ]
  }
 ]
