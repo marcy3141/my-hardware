@@ -14,7 +14,7 @@
    "S-VIDEO"
   ],
   "value": 2,
-  "perf": 3,
+  "perf": 1,
   "notes": {
    "it": "Con scatola originale.",
    "en": "Boxed."
@@ -75,7 +75,7 @@
    "VGA",
    "Matrox Media XL"
   ],
-  "value": 5,
+  "value": 4,
   "perf": 4,
   "photos": [
    {
@@ -244,7 +244,7 @@
    "DVI",
    "S-VIDEO"
   ],
-  "value": 4,
+  "value": 5,
   "perf": 4,
   "notes": {
    "it": "Ottima scheda. Edizione limitata su pcb nera per il ventesimo anniversario Leadtek. Probabilmente un pezzo raro.",
@@ -258,5 +258,45 @@
     "f": "mwzadyt3-1.webp"
    }
   ]
+ },
+ {
+  "id": "nvidia-quadro-k2200",
+  "brand": "Nvidia",
+  "model": "Quadro K2200",
+  "chip": "GM107GL",
+  "vram": "4GB",
+  "core": 1046,
+  "mem": 1253,
+  "ramtype": "GDDR5",
+  "bus": "128bit",
+  "agpv": "PCIe x16",
+  "out": [
+   "DVI",
+   "DP",
+   "DP"
+  ],
+  "value": 2,
+  "perf": 3,
+  "photos": []
+ },
+ {
+  "id": "point-of-view-geforce-9600-gso",
+  "brand": "Point of View",
+  "model": "Geforce 9600 GSO",
+  "chip": "G92",
+  "vram": "384MB",
+  "core": 550,
+  "mem": 1600,
+  "ramtype": "GDDR3H",
+  "bus": "192bit",
+  "agpv": "PCIe x16",
+  "out": [
+   "S-VIDEO",
+   "HDMI",
+   "DVI"
+  ],
+  "value": 2,
+  "perf": 3,
+  "photos": []
  }
 ]
