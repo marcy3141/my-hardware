@@ -287,7 +287,7 @@
   "vram": "384MB",
   "core": 550,
   "mem": 1600,
-  "ramtype": "GDDR3H",
+  "ramtype": "GDDR3",
   "bus": "192bit",
   "agpv": "PCIe x16",
   "out": [
@@ -296,6 +296,115 @@
    "DVI"
   ],
   "value": 2,
+  "perf": 3,
+  "photos": []
+ },
+ {
+  "id": "gigabyte-gv-r6570c-1gi",
+  "brand": "Gigabyte",
+  "model": "GV-R6570C-1GI",
+  "chip": "Radeon HD 6750",
+  "vram": "1GB",
+  "core": 670,
+  "mem": 1600,
+  "ramtype": "DDR3",
+  "bus": "128bit",
+  "agpv": "PCIe x16",
+  "out": [
+   "HDMI",
+   "VGA",
+   "DVI"
+  ],
+  "value": 2,
+  "perf": 2,
+  "notes": {
+   "it": "Ottimo muletto.",
+   "en": "Great testing card."
+  },
+  "photos": []
+ },
+ {
+  "id": "generic-mx440",
+  "brand": "[generic]",
+  "model": "MX440",
+  "chip": "NV17",
+  "vram": "64MB",
+  "core": 275,
+  "mem": 400,
+  "ramtype": "QFP DDR",
+  "bus": "64-bit",
+  "agpv": "AGP Universal",
+  "agpx": "4x",
+  "out": [
+   "VGA",
+   "S-VIDEO"
+  ],
+  "value": 0,
+  "perf": 1,
+  "photos": []
+ },
+ {
+  "id": "sparkle-mx440-8x",
+  "brand": "Sparkle",
+  "model": "MX440-8X",
+  "chip": "NV18",
+  "vram": "64MB",
+  "core": 275,
+  "mem": 333,
+  "ramtype": "TSOP DDR",
+  "bus": "64bit",
+  "agpv": "AGP Universal",
+  "agpx": "8x",
+  "out": [
+   "Composite",
+   "S-VIDEO",
+   "VGA"
+  ],
+  "value": 0,
+  "perf": 1,
+  "notes": {
+   "it": "Tecnicamente sarebbe una scheda a 128-bit. Probabilmente ha qualche difetto hardware per cui uno dei due banchi non funziona.",
+   "en": "Should technically be a 128-bit card. Probably has a hardware defect that makes it only use one bank of memory."
+  },
+  "photos": []
+ },
+ {
+  "id": "dataexpert-expertcolor",
+  "brand": "DataExpert",
+  "model": "ExpertColor",
+  "chip": "S3 86C775 (Trio64V2/DX)",
+  "vram": "1MB",
+  "core": 60,
+  "mem": 60,
+  "ramtype": "EDO 40ns",
+  "bus": "32bit",
+  "agpv": "PCI",
+  "out": [
+   "VGA"
+  ],
+  "value": 1,
+  "perf": 4,
+  "notes": {
+   "it": "Ottima scheda 2D.",
+   "en": "Great 2D card."
+  },
+  "photos": []
+ },
+ {
+  "id": "elsa-winner-1000-trio-v",
+  "brand": "ELSA",
+  "model": "Winner 1000 Trio/V",
+  "chip": "S3 865765 (Trio64V+)",
+  "vram": "2MB",
+  "core": 60,
+  "mem": 60,
+  "ramtype": "EDO 50ns",
+  "bus": "64bit",
+  "agpv": "PCI",
+  "out": [
+   "VGA"
+  ],
+  "value": 3,
   "perf": 3,
   "photos": []
  }

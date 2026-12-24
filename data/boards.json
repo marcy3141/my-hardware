@@ -1068,5 +1068,47 @@
     "f": "mwzat098-1.webp"
    }
   ]
+ },
+ {
+  "id": "biostar-g31-m4",
+  "brand": "Biostar",
+  "model": "G31-M4",
+  "rev": "7.0",
+  "ff": "mATX",
+  "socket": "Socket 478",
+  "chipset": "Intel G31",
+  "fsb": [
+   "533",
+   "800",
+   "1066"
+  ],
+  "ramslots": [
+   {
+    "n": "DDR2 (dual channel)",
+    "c": 2
+   }
+  ],
+  "slots": [
+   {
+    "n": "PCIe x16",
+    "c": 1
+   },
+   {
+    "n": "PCI",
+    "c": 2
+   }
+  ],
+  "chip": [
+   "Realtek RTL8201CL (Fast Ethernet)",
+   "Realtek ALC662 (HDA Codec)"
+  ],
+  "value": 4,
+  "perf": 5,
+  "fav": true,
+  "notes": {
+   "it": "Scheda 478 del 2010. Con il chipset G31 porta DDR2, SATA e PCIe. Abbastanza rara. Ottima per tirare i core Northwood.",
+   "en": "478 board from 2010. The G31 chipset brings DDR2, SATA and PCIe support. Quite rare. Great for pushing Northwood cores."
+  },
+  "photos": []
  }
 ]
