@@ -206,6 +206,8 @@
   "model": "MS-8394",
   "chip": "ATI R350",
   "vram": "128MB",
+  "core": 350,
+  "mem": 620,
   "ramtype": "BGA DDR",
   "bus": "256bit",
   "agpv": "AGP Universal",
@@ -217,7 +219,10 @@
   ],
   "value": 5,
   "perf": 5,
-  "fav": true,
+  "notes": {
+   "it": "Scheda OEM Medion. A metá tra una 9800 (325/580MHz) liscia e una pro (380/680MHz). A questa é stato applicato un dissipatore migliore ed é stata levata la cornice metallica intorno al die per una presa diretta.",
+   "en": "Medion OEM card. Halfway between 9800 (325/580 MHz) and 9800 pro (380/680 MHz). A better cooler was installed on this one, and the metal frame around the die has been removed for direct contact."
+  },
   "photos": [
    {
     "f": "mwihf3jl-0.webp"
@@ -297,7 +302,14 @@
   ],
   "value": 2,
   "perf": 3,
-  "photos": []
+  "photos": [
+   {
+    "f": "my9ao64n-0.webp"
+   },
+   {
+    "f": "my9ao6gn-1.webp"
+   }
+  ]
  },
  {
   "id": "gigabyte-gv-r6570c-1gi",
@@ -341,7 +353,14 @@
   ],
   "value": 0,
   "perf": 1,
-  "photos": []
+  "photos": [
+   {
+    "f": "my9anqxh-0.webp"
+   },
+   {
+    "f": "my9anrca-1.webp"
+   }
+  ]
  },
  {
   "id": "sparkle-mx440-8x",
@@ -366,7 +385,14 @@
    "it": "Tecnicamente sarebbe una scheda a 128-bit. Probabilmente ha qualche difetto hardware per cui uno dei due banchi non funziona.",
    "en": "Should technically be a 128-bit card. Probably has a hardware defect that makes it only use one bank of memory."
   },
-  "photos": []
+  "photos": [
+   {
+    "f": "my9anayw-0.webp"
+   },
+   {
+    "f": "my9anbjr-1.webp"
+   }
+  ]
  },
  {
   "id": "dataexpert-expertcolor",
@@ -388,7 +414,20 @@
    "it": "Ottima scheda 2D.",
    "en": "Great 2D card."
   },
-  "photos": []
+  "photos": [
+   {
+    "f": "my9amp8i-0.webp"
+   },
+   {
+    "f": "my9ampqw-1.webp"
+   },
+   {
+    "f": "my9amq4r-2.webp"
+   },
+   {
+    "f": "my9amqjm-3.webp"
+   }
+  ]
  },
  {
   "id": "elsa-winner-1000-trio-v",
@@ -406,6 +445,13 @@
   ],
   "value": 3,
   "perf": 3,
-  "photos": []
+  "photos": [
+   {
+    "f": "my9am5x1-0.webp"
+   },
+   {
+    "f": "my9am6bg-1.webp"
+   }
+  ]
  }
 ]

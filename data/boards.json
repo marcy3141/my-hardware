@@ -1109,6 +1109,57 @@
    "it": "Scheda 478 del 2010. Con il chipset G31 porta DDR2, SATA e PCIe. Abbastanza rara. Ottima per tirare i core Northwood.",
    "en": "478 board from 2010. The G31 chipset brings DDR2, SATA and PCIe support. Quite rare. Great for pushing Northwood cores."
   },
+  "photos": [
+   {
+    "f": "my9azj34-0.webp"
+   },
+   {
+    "f": "my9azjme-1.webp"
+   }
+  ]
+ },
+ {
+  "id": "asus-p6t",
+  "brand": "ASUS",
+  "model": "P6T",
+  "rev": "1.01G",
+  "ff": "ATX",
+  "socket": "LGA 1366",
+  "chipset": "Intel X58",
+  "ramslots": [
+   {
+    "n": "DDR3 (Triple Channel)",
+    "c": 6
+   }
+  ],
+  "slots": [
+   {
+    "n": "PCIe x16",
+    "c": 3
+   },
+   {
+    "n": "PCIe x1",
+    "c": 1
+   },
+   {
+    "n": "PCI",
+    "c": 2
+   }
+  ],
+  "chip": [
+   "JMicron JMB363 (SATA)",
+   "Realtek RTL8111C (Gigabit Ethernet)",
+   "Realtek ALC1200 (HDA)"
+  ],
+  "value": 4,
+  "perf": 5,
+  "notes": {
+   "it": "Una P6T-SE con il bios della P6T liscia, per avere il supporto SLI. Il PCB é identico, cambiano pochi dettagli.",
+   "en": "P6T-SE board with the P6T bios to enable SLI support. The PCB is the same."
+  },
+  "na": [
+   "fsb"
+  ],
   "photos": []
  }
 ]
