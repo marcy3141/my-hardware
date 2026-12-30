@@ -453,5 +453,25 @@
     "f": "my9am6bg-1.webp"
    }
   ]
+ },
+ {
+  "id": "powercolor-evil-kyro",
+  "brand": "PowerColor",
+  "model": "EVIL KYRO",
+  "chip": "ST KYRO STG4000-X",
+  "vram": "64MB",
+  "core": 115,
+  "mem": 115,
+  "ramtype": "SDR",
+  "bus": "128bit",
+  "agpv": "AGP Universal",
+  "agpx": "4x",
+  "out": [
+   "VGA"
+  ],
+  "value": 5,
+  "perf": 4,
+  "fav": true,
+  "photos": []
  }
 ]
