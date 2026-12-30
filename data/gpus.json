@@ -3,8 +3,10 @@
   "id": "pov-fx5500",
   "brand": "Point of View",
   "model": "GeForce FX 5500",
-  "chip": "NV34",
+  "chip": "NV34B",
   "vram": "256MB",
+  "core": 270,
+  "mem": 400,
   "ramtype": "TSOP DDR",
   "bus": "128bit",
   "agpv": "1.5V 3.3V",
@@ -15,6 +17,7 @@
   ],
   "value": 2,
   "perf": 1,
+  "added": "2026-11-04",
   "notes": {
    "it": "Con scatola originale.",
    "en": "Boxed."
@@ -58,7 +61,8 @@
    {
     "f": "mw2ks7q4-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "matrox-millennium",
@@ -84,7 +88,8 @@
    {
     "f": "mw4rsxi4-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "matrox-g400-dualhead",
@@ -111,7 +116,8 @@
    {
     "f": "mw55doj3-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "sapphire-radeon-9600",
@@ -143,7 +149,8 @@
    {
     "f": "mw55e66v-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "joytech-apollo-savage4-gt",
@@ -169,7 +176,8 @@
    {
     "f": "mw55eleq-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "generic-s3-virge-dx",
@@ -198,7 +206,8 @@
    {
     "f": "mw55f6dw-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "msi-ms-8394",
@@ -230,7 +239,8 @@
    {
     "f": "mwihf41q-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-16"
  },
  {
   "id": "winfast-a6600gt-tdh",
@@ -263,7 +273,8 @@
    {
     "f": "mwzadyt3-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-27"
  },
  {
   "id": "nvidia-quadro-k2200",
@@ -283,7 +294,8 @@
   ],
   "value": 2,
   "perf": 3,
-  "photos": []
+  "photos": [],
+  "added": "2026-12-11"
  },
  {
   "id": "point-of-view-geforce-9600-gso",
@@ -310,7 +322,8 @@
    {
     "f": "my9ao6gn-1.webp"
    }
-  ]
+  ],
+  "added": "2026-12-11"
  },
  {
   "id": "gigabyte-gv-r6570c-1gi",
@@ -334,7 +347,8 @@
    "it": "Ottimo muletto.",
    "en": "Great testing card."
   },
-  "photos": []
+  "photos": [],
+  "added": "2026-12-24"
  },
  {
   "id": "generic-mx440",
@@ -361,7 +375,8 @@
    {
     "f": "my9anrca-1.webp"
    }
-  ]
+  ],
+  "added": "2026-12-24"
  },
  {
   "id": "sparkle-mx440-8x",
@@ -393,7 +408,8 @@
    {
     "f": "my9anbjr-1.webp"
    }
-  ]
+  ],
+  "added": "2026-12-24"
  },
  {
   "id": "dataexpert-expertcolor",
@@ -428,7 +444,8 @@
    {
     "f": "my9amqjm-3.webp"
    }
-  ]
+  ],
+  "added": "2026-12-24"
  },
  {
   "id": "elsa-winner-1000-trio-v",
@@ -453,7 +470,8 @@
    {
     "f": "my9am6bg-1.webp"
    }
-  ]
+  ],
+  "added": "2026-12-24"
  },
  {
   "id": "powercolor-evil-kyro",
@@ -473,7 +491,8 @@
   "value": 5,
   "perf": 4,
   "fav": true,
-  "photos": []
+  "photos": [],
+  "added": "2026-12-30"
  },
  {
   "id": "generic-geforce2-mx",
@@ -492,6 +511,7 @@
   ],
   "value": 1,
   "perf": 3,
+  "added": "2026-12-30",
   "photos": []
  },
  {
@@ -513,6 +533,7 @@
   ],
   "value": 0,
   "perf": 0,
+  "added": "2026-12-30",
   "photos": []
  },
  {
@@ -532,6 +553,7 @@
   ],
   "value": 0,
   "perf": 0,
+  "added": "2026-12-30",
   "photos": []
  }
 ]
