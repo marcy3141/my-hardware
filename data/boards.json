@@ -391,10 +391,6 @@
   ],
   "value": 3,
   "perf": 4,
-  "warning": {
-   "it": "Porte SATA di prima generazione. Si rompono solo a guardarle. Utilizzare con cautela.",
-   "en": "First-gen SATA ports. They break just by looking at them. Use with care."
-  },
   "notes": {
    "it": "Con scatola.",
    "en": "Boxed."
