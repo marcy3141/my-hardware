@@ -148,11 +148,11 @@
  {
   "id": "joytech-apollo-savage4-gt",
   "brand": "Joytech",
-  "model": "Apollo Savage4 GT",
+  "model": "Apollo Savage4 Pro",
   "chip": "S3 86C395",
-  "vram": "32MB",
-  "core": 110,
-  "mem": 115,
+  "vram": "16MB",
+  "core": 125,
+  "mem": 143,
   "ramtype": "SDR",
   "bus": "64bit",
   "agpv": "AGP Universal",
@@ -251,6 +251,7 @@
   ],
   "value": 5,
   "perf": 4,
+  "fav": true,
   "notes": {
    "it": "Ottima scheda. Edizione limitata su pcb nera per il ventesimo anniversario Leadtek. Probabilmente un pezzo raro.",
    "en": "Great card. Limited edition for the 20th anniversary of Leadtek, on a black pcb. Probably quite rare."
@@ -472,6 +473,65 @@
   "value": 5,
   "perf": 4,
   "fav": true,
+  "photos": []
+ },
+ {
+  "id": "generic-geforce2-mx",
+  "brand": "[generic]",
+  "model": "Geforce2 MX",
+  "chip": "NV11",
+  "vram": "32MB",
+  "core": 175,
+  "mem": 166,
+  "ramtype": "SDR",
+  "bus": "128bit",
+  "agpv": "AGP Universal",
+  "agpx": "4x",
+  "out": [
+   "VGA"
+  ],
+  "value": 1,
+  "perf": 3,
+  "photos": []
+ },
+ {
+  "id": "generic-geforce2-mx-200",
+  "brand": "[generic]",
+  "model": "Geforce2 MX 200",
+  "chip": "NV11",
+  "vram": "32MB",
+  "core": 175,
+  "mem": 143,
+  "ramtype": "SDR",
+  "bus": "64bit",
+  "agpv": "AGP Universal",
+  "agpx": "4x",
+  "out": [
+   "Composite",
+   "S-VIDEO",
+   "VGA"
+  ],
+  "value": 0,
+  "perf": 0,
+  "photos": []
+ },
+ {
+  "id": "generic-vanta-lt",
+  "brand": "[generic]",
+  "model": "Vanta LT",
+  "chip": "NV6",
+  "vram": "16MB",
+  "core": 80,
+  "mem": 100,
+  "ramtype": "SDR",
+  "bus": "64bit",
+  "agpv": "AGP Universal",
+  "agpx": "4x",
+  "out": [
+   "VGA"
+  ],
+  "value": 0,
+  "perf": 0,
   "photos": []
  }
 ]
