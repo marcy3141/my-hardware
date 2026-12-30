@@ -97,3 +97,4 @@ html[data-theme=dos] button.ib{background-image:none}
 [data-theme=cde] .fd .fi{background-size:auto}
 [data-theme=xp]{--ib:32px;--ibt:22px;--i-vd:url(icons/xp/vd.png);--i-vf:url(icons/xp/vf.png);--i-up:url(icons/xp/up.png);--i-lk:url(icons/xp/lk.png);--i-lg:url(icons/xp/lg.png);--i-rs:url(icons/xp/rs.png);}
 html[data-theme=xp] button.ib{image-rendering:auto}
+.best{background:#ff0;color:#000;padding:0 3px;font-weight:bold}.gain{color:#080}[data-theme=dos] .best{background:#ff5}[data-theme=dos] .gain{color:#5f5}

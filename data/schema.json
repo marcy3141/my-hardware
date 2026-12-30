@@ -120,6 +120,22 @@
    "opt": 1
   },
   {
+   "k": "released",
+   "t": "month",
+   "it": "Rilascio",
+   "en": "Released",
+   "opt": 1,
+   "c": 1
+  },
+  {
+   "k": "added",
+   "t": "date",
+   "it": "Aggiunta",
+   "en": "Added",
+   "opt": 1,
+   "c": 1
+  },
+  {
    "k": "warning",
    "t": "long",
    "tr": 1,
@@ -269,6 +285,22 @@
    "opt": 1
   },
   {
+   "k": "released",
+   "t": "month",
+   "it": "Rilascio",
+   "en": "Released",
+   "opt": 1,
+   "c": 1
+  },
+  {
+   "k": "added",
+   "t": "date",
+   "it": "Aggiunta",
+   "en": "Added",
+   "opt": 1,
+   "c": 1
+  },
+  {
    "k": "warning",
    "t": "long",
    "tr": 1,
@@ -374,6 +406,22 @@
    "opt": 1
   },
   {
+   "k": "released",
+   "t": "month",
+   "it": "Rilascio",
+   "en": "Released",
+   "opt": 1,
+   "c": 1
+  },
+  {
+   "k": "added",
+   "t": "date",
+   "it": "Aggiunta",
+   "en": "Added",
+   "opt": 1,
+   "c": 1
+  },
+  {
    "k": "warning",
    "t": "long",
    "tr": 1,
@@ -475,6 +523,22 @@
    "opt": 1
   },
   {
+   "k": "released",
+   "t": "month",
+   "it": "Rilascio",
+   "en": "Released",
+   "opt": 1,
+   "c": 1
+  },
+  {
+   "k": "added",
+   "t": "date",
+   "it": "Aggiunta",
+   "en": "Added",
+   "opt": 1,
+   "c": 1
+  },
+  {
    "k": "warning",
    "t": "long",
    "tr": 1,
@@ -489,6 +553,132 @@
    "it": "Note",
    "en": "Notes",
    "opt": 1
+  }
+ ],
+ "builds": [
+  {
+   "k": "name",
+   "it": "Nome",
+   "en": "Name",
+   "opt": 1,
+   "t": "text",
+   "link": 1,
+   "c": 1
+  },
+  {
+   "k": "board",
+   "it": "Scheda madre",
+   "en": "Motherboard",
+   "opt": 1,
+   "t": "ref",
+   "ref": "boards",
+   "c": 1
+  },
+  {
+   "k": "cpu",
+   "it": "CPU",
+   "en": "CPU",
+   "opt": 1,
+   "t": "ref",
+   "ref": "cpus",
+   "c": 1
+  },
+  {
+   "k": "gpu",
+   "it": "GPU",
+   "en": "GPU",
+   "opt": 1,
+   "t": "ref",
+   "ref": "gpus",
+   "c": 1
+  },
+  {
+   "k": "extra",
+   "it": "Extra",
+   "en": "Extra",
+   "opt": 1,
+   "t": "text"
+  },
+  {
+   "k": "ramtype",
+   "it": "Tipo RAM",
+   "en": "RAM type",
+   "opt": 1,
+   "t": "text",
+   "f": 1,
+   "o": [
+    "SDRAM",
+    "DDR",
+    "DDR2",
+    "DDR3",
+    "RDRAM",
+    "EDO",
+    "FPM"
+   ]
+  },
+  {
+   "k": "ramspeed",
+   "it": "Frequenza RAM (MHz)",
+   "en": "RAM speed (MHz)",
+   "opt": 1,
+   "t": "number"
+  },
+  {
+   "k": "ramsize",
+   "it": "Quantità RAM",
+   "en": "RAM amount",
+   "opt": 1,
+   "t": "text"
+  },
+  {
+   "k": "clk_board",
+   "it": "FSB scheda madre (MHz)",
+   "en": "Motherboard FSB (MHz)",
+   "opt": 1,
+   "t": "clock"
+  },
+  {
+   "k": "clk_cpu",
+   "it": "Clock CPU (MHz)",
+   "en": "CPU clock (MHz)",
+   "opt": 1,
+   "t": "clock"
+  },
+  {
+   "k": "clk_gpu",
+   "it": "Clock GPU core (MHz)",
+   "en": "GPU core clock (MHz)",
+   "opt": 1,
+   "t": "clock"
+  },
+  {
+   "k": "clk_mem",
+   "it": "Clock GPU memoria (MHz)",
+   "en": "GPU memory clock (MHz)",
+   "opt": 1,
+   "t": "clock"
+  },
+  {
+   "k": "scores",
+   "it": "Punteggi",
+   "en": "Scores",
+   "opt": 1,
+   "t": "scores",
+   "c": 1
+  },
+  {
+   "k": "drivers",
+   "it": "Driver",
+   "en": "Drivers",
+   "opt": 1,
+   "t": "list"
+  },
+  {
+   "k": "notes",
+   "it": "Note",
+   "en": "Notes",
+   "opt": 1,
+   "t": "long"
   }
  ]
 }

@@ -1,17 +1,17 @@
-const $=s=>document.querySelector(s),get=u=>fetch(u).then(r=>r.json());
+const $=s=>document.querySelector(s),get=u=>fetch(u,{cache:"no-cache"}).then(r=>r.json());
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cfg,sch,I={},D={},lang,S,ST={},LC;
 const t=k=>I[lang][k]||k;
 const tr=v=>{if(!v||typeof v!=="object"||Array.isArray(v))return{x:v??"",m:0};if(v[lang])return{x:v[lang],m:0};const o=cfg.langs.find(l=>v[l]);return{x:o?v[o]:"",m:!!o}};
 const cn=i=>typeof i==="string"?{n:i,c:1}:i;
-const val=(f,v)=>f.t==="counts"?(v||[]).map(cn).map(i=>i.c+"× "+i.n).join(", "):f.t==="stars"?(v===undefined?"":"★".repeat(v)+"☆".repeat(5-v)):f.t==="bool"?(v?"♥":""):Array.isArray(v)?v.join(", "):f.tr?tr(v).x:v??"";
+const val=(f,v)=>f.t==="counts"?(v||[]).map(cn).map(i=>i.c+"× "+i.n).join(", "):f.t==="stars"?(v===undefined?"":"★".repeat(v)+"☆".repeat(5-v)):f.t==="bool"?(v?"♥":""):f.t==="month"?(v?v.slice(5)+"/"+v.slice(0,4):""):f.t==="date"?(v?v.slice(8)+"/"+v.slice(5,7)+"/"+v.slice(0,4):""):f.t==="ref"?(e=>e?ttl(e):v?`(${v})`:"")(ent(f.ref,v)):f.t==="scores"?(v||[]).map(i=>i.n+": "+i.s).join(", "):Array.isArray(v)?v.join(", "):f.tr?tr(v).x:v??"";
 const flat=(f,v)=>f.t==="counts"?(v||[]).map(i=>cn(i).n):f.t==="bool"?(v?["♥"]:[]):f.t==="tags"||f.t==="list"?(v||[]):(v===undefined||v===""?[]:[String(v)]);
 function route(){const[p,q]=(location.hash.slice(1)||"/boards").split("?"),[,s,id]=p.split("/");return{sec:cfg.sections.includes(s)?s:cfg.sections[0],id:id&&decodeURIComponent(id),qs:new URLSearchParams(q||"")}}
 function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}render()}
 function render(){const r=route();document.documentElement.lang=lang;
 $("#nav").innerHTML=cfg.sections.map(s=>`<button class="${s===r.sec?"on":""}" onclick="location.hash='#/${s}'">${esc(t(s))}</button>`).join("");
 const o=cfg.langs.find(l=>l!==lang);$("#lang").className="ib ib-lg";$("#lang").title=o.toUpperCase();$("#lang").innerHTML=`<span class="tx">${o.toUpperCase()}</span>`;$("#lang").onclick=()=>setLang(o);$("#lk").className="ib ib-lk";$("#lk").title=t("look");$("#lk").innerHTML=`<span class="tx">${esc(t("look"))}</span>`;$("#lk").onclick=appear;foot();
-r.id?detail(r):list(r);window.ed&&ed(r)}
+r.id?(detail(r),bl(r)):list(r);window.ed&&ed(r)}
 function list(r){const F=sch[r.sec],rows=D[r.sec];S={sec:r.sec,q:r.qs.get("q")||"",s:r.qs.get("s")||"",d:r.qs.get("d")||"a",f:{}};
 F.filter(f=>f.f).forEach(f=>S.f[f.k]=r.qs.get("f."+f.k)||"");
 const FK=F.filter(f=>f.fold).sort((a,b)=>a.fold-b.fold);S.v=r.qs.get("v")||"";S.g=r.qs.get("g")||(FK[0]||{}).k;if(FK.length&&S.v==="f")return folders(r,FK);{const ac=FK.find(f=>S.f[f.k]);if(isW31()&&ac)return w31List(r,FK,ac,S.f[ac.k])}const sel=F.filter(f=>f.f&&!f.fold).map(f=>{const vs=[...new Set(rows.flatMap(x=>flat(f,x[f.k])))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
@@ -23,10 +23,10 @@ $("#rs").onclick=()=>{S.q="";Object.keys(S.f).forEach(k=>S.f[k]="");$("#q").valu
 function upd(){const F=sch[S.sec],C=F.filter(f=>f.c);let rows=D[S.sec].filter(x=>{
 if(S.q&&!JSON.stringify(x).toLowerCase().includes(S.q.toLowerCase()))return false;
 return F.every(f=>!S.f[f.k]||flat(f,x[f.k]).includes(S.f[f.k]))});
-const sf=C.find(f=>f.k===S.s);if(sf){const m=S.d==="a"?1:-1;rows=[...rows].sort((a,b)=>m*(sf.t==="number"||sf.t==="stars"?(a[sf.k]??-1)-(b[sf.k]??-1):String(val(sf,a[sf.k])).localeCompare(String(val(sf,b[sf.k])),undefined,{numeric:true})))}
+const sf=C.find(f=>f.k===S.s);if(sf){const m=S.d==="a"?1:-1;rows=[...rows].sort((a,b)=>m*(sf.t==="number"||sf.t==="stars"?(a[sf.k]??-1)-(b[sf.k]??-1):String(sk(sf,a)).localeCompare(String(sk(sf,b)),undefined,{numeric:true})))}
 $("thead").innerHTML="<tr>"+C.map(f=>`<th data-k="${f.k}">${esc(f[lang])}${S.s===f.k?(S.d==="a"?" ▲":" ▼"):""}</th>`).join("")+"</tr>";
 document.querySelectorAll("th").forEach(h=>h.onclick=()=>{S.d=S.s===h.dataset.k&&S.d==="a"?"d":"a";S.s=h.dataset.k;upd()});
-$("tbody").innerHTML=rows.length?rows.map(x=>"<tr>"+C.map(f=>{let v=fh(f,x[f.k]);if(f.k==="model")v=`<a href="#/${S.sec}/${encodeURIComponent(x.id)}">${v}</a>`+(x.fav?" "+HR:"")+(done(S.sec,x)?" "+CK():"")+(tr(x.warning).x?`<span class="badge" title="${esc(tr(x.warning).x)}">!</span>`:"");return`<td>${v}</td>`}).join("")+"</tr>").join(""):`<tr><td colspan="${C.length}">${esc(t("empty"))}</td></tr>`;
+$("tbody").innerHTML=rows.length?rows.map(x=>"<tr>"+C.map(f=>{let v=fh(f,x[f.k],x);if(f.k==="model"||f.link)v=`<a href="#/${S.sec}/${encodeURIComponent(x.id)}">${v}</a>`+(x.fav?" "+HR:"")+(done(S.sec,x)?" "+CK():"")+(tr(x.warning).x?`<span class="badge" title="${esc(tr(x.warning).x)}">!</span>`:"");return`<td>${v}</td>`}).join("")+"</tr>").join(""):`<tr><td colspan="${C.length}">${esc(t("empty"))}</td></tr>`;
 $("#n").textContent=`${rows.length}/${D[S.sec].length}`;
 const p=new URLSearchParams();if(S.q)p.set("q",S.q);if(S.s){p.set("s",S.s);p.set("d",S.d)}Object.entries(S.f).forEach(([k,v])=>v&&p.set("f."+k,v));
 history.replaceState(null,"","#/"+S.sec+(p.toString()?"?"+p:""))}
@@ -34,19 +34,19 @@ const md=s=>esc(s).split(/\n{2,}/).map(p=>"<p>"+p.replace(/\*\*(.+?)\*\*/g,"<b>$
 function detail(r){const x=D[r.sec].find(e=>e.id===r.id),F=sch[r.sec];if(!x){location.hash="#/"+r.sec;return}
 const long=k=>{const f=F.find(f=>f.k===k),v=tr(x[k]);return v.x?{...v,l:f[lang]}:null},w=long("warning"),n=long("notes");
 const mk=m=>m?` <span class="dim">(${esc(t("missing"))})</span>`:"";
-$("#main").innerHTML=`<p><a href="#/${r.sec}">« ${esc(t("back"))}</a></p><h2>${esc(x.brand)} ${esc(x.model)}${x.fav?" "+HR:""}${done(r.sec,x)?" "+CK():""}</h2>`+
+$("#main").innerHTML=`<p><a href="#/${r.sec}">« ${esc(t("back"))}</a></p><h2>${esc(ttl(x))}${x.fav?" "+HR:""}${done(r.sec,x)?" "+CK():""}</h2>`+
 (w?`<div class="warn"><b>${esc(t("warning"))}:</b> ${esc(w.x)}${mk(w.m)}</div>`:"")+
-`<dl class="dl">${F.filter(f=>f.t!=="long"&&val(f,x[f.k])!=="").map(f=>`<dt>${esc(f[lang])}</dt><dd>${fh(f,x[f.k])}</dd>`).join("")}</dl>`+
+`<dl class="dl">${F.filter(f=>f.t!=="long"&&fh(f,x[f.k],x)!=="").map(f=>`<dt>${esc(f[lang])}</dt><dd>${fh(f,x[f.k],x)}</dd>`).join("")}</dl>`+
 (n?`<h3>${esc(t("notes"))}${mk(n.m)}</h3>${md(n.x)}`:"")+((x.files||[]).length?`<h3>${esc(t("files"))}</h3><ul>${x.files.map(a=>`<li><a href="files/${r.sec}/${encodeURIComponent(r.id)}/${encodeURIComponent(a.f)}" download>${esc(a.n)}</a> (${Math.max(1,Math.round((a.s||0)/1024))} KB)</li>`).join("")}</ul>`:"")+
 `<div class="ph">${(x.photos||[]).map(p=>`<figure><img class="zi" loading="lazy" src="photos/${r.sec}/${encodeURIComponent(x.id)}/${encodeURIComponent(p.f)}" alt="${esc(tr(p.c).x)}"><figcaption>${esc(tr(p.c).x)}</figcaption></figure>`).join("")}</div>`}
 (async()=>{cfg=await get("config.json");sch=await get("data/schema.json");
-for(const l of cfg.langs)I[l]=await get(`i18n/${l}.json`);for(const s of cfg.sections)D[s]=await get(`data/${s}.json`).catch(()=>[]);ST=await get("data/settings.json").catch(()=>({}));
+for(const l of cfg.langs)I[l]=await get(`i18n/${l}.json`);for(const s of cfg.sections)D[s]=await get(`data/${s}.json`).catch(()=>[]);ST=await get("data/settings.json").catch(()=>({}));AD=await get("data/added.json").catch(()=>({}));fixAD();
 let q=new URLSearchParams(location.search).get("lang"),st;try{st=localStorage.getItem("lang")}catch(e){}
 lang=[q,st,navigator.language.slice(0,2)].find(l=>cfg.langs.includes(l))||cfg.langs[0];addEventListener("hashchange",render);look();render();fetch(`https://api.github.com/repos/${cfg.repo||location.hostname.split(".")[0]+"/"+location.pathname.split("/")[1]}/commits?per_page=1`).then(r=>r.json()).then(c=>{LC=c[0].commit.committer.date;foot()}).catch(()=>{})})();
 
 const lu=()=>{try{return JSON.parse(localStorage.getItem("look")||"{}")}catch(e){return{}}};
 function look(){document.title=ST.title||"my-hardware";document.querySelector(".title>span").textContent=ST.title||"my-hardware";{let i=$("#ic");if(!i){i=document.createElement("link");i.id="ic";i.rel="icon";document.head.appendChild(i)}ST.icon?i.setAttribute("href","icons/"+ST.icon):i.removeAttribute("href")}const u=lu(),th=u.t||ST.theme||"win98",T=cfg.themes.find(x=>x.id===th)||{},bg=u.b===undefined||u.b==="def"?(ST.bg||(T.wall?"w:"+T.wall:"")):u.b,c=T.css,l=$("#th");
-c?l.setAttribute("href",c):l.removeAttribute("href");document.documentElement.dataset.theme=th;cur();{const s=document.body.style,w=(cfg.walls||[]).find(x=>"w:"+x.id===bg);s.background="";s.backgroundImage=w?"":bg?`url("backgrounds/${encodeURIComponent(bg)}")`:"none";if(w)s.background=w.v}}
+c?l.setAttribute("href",c+"?v="+VER):l.removeAttribute("href");document.documentElement.dataset.theme=th;cur();{const s=document.body.style,w=(cfg.walls||[]).find(x=>"w:"+x.id===bg);s.background="";s.backgroundImage=w?"":bg?`url("backgrounds/${encodeURIComponent(bg)}")`:"none";if(w)s.background=w.v}}
 function appear(){const u=lu(),B=ST.backgrounds||[],W=(cfg.walls||[]).map(w=>`<option value="w:${w.id}"${u.b==="w:"+w.id?" selected":""}>${esc(w.n)}</option>`).join("");
 $("#main").innerHTML=`<div class="bar"><label>${esc(t("theme"))} <select id="sa">${cfg.themes.map(x=>`<option value="${x.id}"${(u.t||ST.theme||"win98")===x.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label> <label>${esc(t("bgl"))} <select id="sb"><option value="def">${esc(t("def"))}</option><option value=""${u.b===""?" selected":""}>${esc(t("none"))}</option>${W}${B.map(b=>`<option value="${esc(b.f)}"${u.b===b.f?" selected":""}>${esc(b.n||b.f)}</option>`).join("")}</select></label></div><p><button id="bk">${esc(t("back"))}</button></p>`;
 $("#sa").onchange=$("#sb").onchange=()=>{try{localStorage.setItem("look",JSON.stringify({t:$("#sa").value,b:$("#sb").value}))}catch(e){}look()};$("#bk").onclick=render}
@@ -59,9 +59,9 @@ b.onclick=e=>{const g=e.target;if(g.tagName==="BUTTON"){zoom(L,n+ +g.dataset.d);
 document.onkeydown=e=>{if(!$("#lb"))return;if(e.key==="Escape")b.remove();else if(e.key==="ArrowRight"&&n<L.length-1)zoom(L,n+1);else if(e.key==="ArrowLeft"&&n>0)zoom(L,n-1)}}
 const emp=v=>v===undefined||v===null||v===""||(Array.isArray(v)&&!v.length)||(typeof v==="object"&&!Array.isArray(v)&&!Object.values(v).some(Boolean));
 function missing(sec,x){const m=sch[sec].filter(f=>!f.opt&&depOk(f,x)&&!(x.na||[]).includes(f.k)&&emp(x[f.k])).map(f=>f[lang]);if(!(x.photos||[]).length&&!(x.na||[]).includes("photos"))m.push(t("photos"));return m}
-const done=(sec,x)=>!missing(sec,x).length;
+const done=(sec,x)=>sec!=="builds"&&!missing(sec,x).length;
 const stars=v=>v===undefined?"":`<span class="stars" title="${v}/5">${[0,1,2,3,4].map(i=>`<i class="st ${i<v?"on":"off"}"></i>`).join("")}</span>`,HR='<i class="hr"></i>',CK=()=>`<i class="ck" title="${esc(t("complete"))}"></i>`;
-const fh=(f,v)=>f.t==="stars"?stars(v):f.t==="bool"?(v?HR:""):esc(val(f,v));
+const fh=(f,v,x)=>f.t==="stars"?stars(v):f.t==="bool"?(v?HR:""):f.t==="ref"?refh(f,v):f.t==="clock"?clk(f,x||{}):f.t==="scores"?sc(v):esc(val(f,v));
 const depOk=(f,x)=>!f.dep||new RegExp(f.dep.re,"i").test([].concat(x[f.dep.k]||"").join(" "));
 
 function vwire(FK){if(!FK.length)return;const go=h=>location.hash="#/"+S.sec+h;
@@ -106,3 +106,14 @@ const path="C:\\"+g[lang].toUpperCase()+(val===null?"":"\\"+val.toUpperCase())+"
 $("#main").innerHTML=`<div class="bar">${vbar(FK)}</div><div class="w31"><div class="w31h">${esc(path)}</div><div class="w31l"><div class="fi31" data-a="1"><i class="i31 up"></i><span>..</span></div>${it.join("")}</div></div>`;vwire(FK);
 const open=el=>{if(el.dataset.a)location.hash="#/"+r.sec+(val===null?"":"?v=f&g="+g.k);else if(el.dataset.d)location.hash=`#/${r.sec}?f.${g.k}=${encodeURIComponent(el.dataset.d)}`;else location.hash=`#/${r.sec}/${encodeURIComponent(el.dataset.id)}`};let last=0;
 document.querySelectorAll(".fi31").forEach(el=>{el.onclick=()=>{const was=el.classList.contains("sel"),n=Date.now();document.querySelectorAll(".fi31.sel").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");if(was&&n-last<700)open(el);last=n};el.ondblclick=()=>open(el)})}
+
+const VER="20261230";let AD={};
+const ent=(s,id)=>(D[s]||[]).find(e=>e.id===id),ttl=x=>x.name||((x.brand||"")+" "+(x.model||"")).trim(),sk=(f,x)=>f.t==="month"||f.t==="date"?(x[f.k]||""):val(f,x[f.k]);
+const gain=(b,o)=>b&&o!=null?(o>=b?"+":"")+((o-b)/b*100).toFixed(1)+"%":"";
+const refh=(f,v)=>{if(!v)return"";const e=ent(f.ref,v);return e?`<a href="#/${f.ref}/${encodeURIComponent(v)}">${esc(ttl(e))}</a>`:esc(v)+" ?"};
+const clk=(f,x)=>{const b=x[f.k],o=x[f.k+"_oc"];return b==null&&o==null?"":b!=null&&o!=null?`${b} → ${o} MHz <b class="gain">(${gain(b,o)})</b>`:`${b??o} MHz`};
+const sc=v=>(v||[]).map(i=>`${esc(i.n)}: <b>${esc(i.s)}</b>`).join(" · ");
+const fixAD=()=>{for(const s of cfg.sections)(D[s]||[]).forEach(x=>{if(!x.added&&AD[s+"/"+x.id])x.added=AD[s+"/"+x.id]})};
+function bl(r){const m={boards:"board",cpus:"cpu",gpus:"gpu"}[r.sec];if(!m||!ent(r.sec,r.id))return;const B=(D.builds||[]).filter(b=>b[m]===r.id);if(!B.length)return;
+const best={};B.forEach(b=>(b.scores||[]).forEach(s=>{if(!(best[s.n]>=s.s))best[s.n]=s.s}));
+$("#main").insertAdjacentHTML("beforeend",`<h3>${esc(t("inbuilds"))}</h3><div class="tw"><table><thead><tr><th>${esc(t("builds"))}</th><th>${esc(t("scoresl"))}</th></tr></thead><tbody>${B.map(b=>`<tr><td><a href="#/builds/${encodeURIComponent(b.id)}">${esc(ttl(b))}</a></td><td>${(b.scores||[]).map(s=>`${esc(s.n)}: ${s.s===best[s.n]?`<b class="best">${esc(s.s)}</b>`:esc(s.s)}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`)}
