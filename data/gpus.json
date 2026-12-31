@@ -510,7 +510,7 @@
    "VGA"
   ],
   "value": 1,
-  "perf": 3,
+  "perf": 2,
   "added": "2026-12-30",
   "photos": []
  },
@@ -554,6 +554,47 @@
   "value": 0,
   "perf": 0,
   "added": "2026-12-30",
+  "photos": []
+ },
+ {
+  "id": "asus-eah6470m",
+  "brand": "ASUS",
+  "model": "EAH6470m",
+  "chip": "AMD Radeon HD 6470M",
+  "vram": "1GB",
+  "core": 750,
+  "mem": 1333,
+  "ramtype": "DDR3",
+  "bus": "64bit",
+  "agpv": "PCIe x16",
+  "out": [
+   "HDMI",
+   "VGA"
+  ],
+  "value": 1,
+  "perf": 1,
+  "added": "2026-12-31",
+  "photos": []
+ },
+ {
+  "id": "pny-geforce-210",
+  "brand": "PNY",
+  "model": "GeForce 210",
+  "chip": "GT218",
+  "vram": "512MB",
+  "core": 589,
+  "mem": 800,
+  "ramtype": "DDR2",
+  "bus": "64bit",
+  "agpv": "PCIe x16",
+  "out": [
+   "VGA",
+   "HDMI",
+   "DVI"
+  ],
+  "value": 1,
+  "perf": 1,
+  "added": "2026-12-31",
   "photos": []
  }
 ]
