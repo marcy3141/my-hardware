@@ -638,5 +638,26 @@
     "f": "mybqd73t-1.webp"
    }
   ]
+ },
+ {
+  "id": "club3d-cgax-hp262dd",
+  "brand": "Club3D",
+  "model": "CGAX-HP262DD",
+  "chip": "ATI Radeon HD 2600 PRO",
+  "vram": "512MB",
+  "core": 600,
+  "mem": 800,
+  "ramtype": "DDR2",
+  "bus": "128bit",
+  "agpv": "PCIe x16",
+  "out": [
+   "DVI",
+   "S-VIDEO",
+   "DVI"
+  ],
+  "value": 2,
+  "perf": 2,
+  "added": "2026-12-31",
+  "photos": []
  }
 ]

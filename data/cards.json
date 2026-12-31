@@ -18,7 +18,8 @@
    {
     "f": "mw2ksqbc-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "labway-xwave-t20",
@@ -40,7 +41,8 @@
    {
     "f": "mw2kt104-0.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "labway-labsound-500",
@@ -64,7 +66,8 @@
    {
     "f": "mw55gf5h-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "creative-sound-blaster-audigy-sb0090",
@@ -90,7 +93,8 @@
    {
     "f": "mw55gr80-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "generic-usb-2-0-mwih0q68",
@@ -115,7 +119,8 @@
    {
     "f": "mwihjk3s-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-16"
  },
  {
   "id": "creative-soundblaster-live-value-ct4830",
@@ -140,7 +145,8 @@
    {
     "f": "mwihjrvp-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-16"
  },
  {
   "id": "smc-ez-connect-g",
@@ -149,6 +155,8 @@
   "type": "Wi-Fi",
   "slot": "PCI",
   "value": 2,
+  "perf": 1,
+  "added": "2026-11-16",
   "photos": [
    {
     "f": "mwihk2d5-0.webp"
@@ -157,5 +165,35 @@
     "f": "mwihk2tw-1.webp"
    }
   ]
+ },
+ {
+  "id": "creative-sound-blaster-audiopci-pci-128-ct5803",
+  "brand": "Creative",
+  "model": "Sound Blaster AudioPCI / PCI 128 (CT5803)",
+  "type": "Sound",
+  "chip": "Ensoniq ES1373",
+  "slot": "PCI",
+  "features": [
+   "SB16 Emulation"
+  ],
+  "value": 1,
+  "perf": 2,
+  "added": "2026-12-31",
+  "photos": []
+ },
+ {
+  "id": "creative-sound-blaster-vibra-128-pci-128-ct4810",
+  "brand": "Creative",
+  "model": "Sound Blaster Vibra 128 / PCI 128 (CT4810)",
+  "type": "Sound",
+  "chip": "Creative CT5880-DCQ",
+  "slot": "PCI",
+  "features": [
+   "SB16 Emulation"
+  ],
+  "value": 1,
+  "perf": 2,
+  "added": "2026-12-31",
+  "photos": []
  }
 ]
