@@ -882,7 +882,11 @@
   "na": [
    "fsb"
   ],
-  "photos": []
+  "photos": [
+   {
+    "f": "mybstwa5-0.webp"
+   }
+  ]
  },
  {
   "id": "amd-sempron-64",
@@ -900,12 +904,19 @@
   "na": [
    "fsb"
   ],
-  "photos": []
+  "photos": [
+   {
+    "f": "mybsu80k-0.webp"
+   },
+   {
+    "f": "mybsu8dl-1.webp"
+   }
+  ]
  },
  {
   "id": "amd-athlon-64-1640b",
   "brand": "AMD",
-  "model": "Athlon 64 1640B",
+  "model": "Athlon 64 1640B (LE)",
   "family": "Lima",
   "stepping": "G2",
   "socket": "AM2",
@@ -918,7 +929,14 @@
   "na": [
    "fsb"
   ],
-  "photos": []
+  "photos": [
+   {
+    "f": "mybsv2in-0.webp"
+   },
+   {
+    "f": "mybsv2v5-1.webp"
+   }
+  ]
  },
  {
   "id": "amd-athlon-64-3200",
@@ -936,7 +954,11 @@
   "na": [
    "fsb"
   ],
-  "photos": []
+  "photos": [
+   {
+    "f": "mybsw3b0-0.webp"
+   }
+  ]
  },
  {
   "id": "intel-xeon-e5-2620v4",
@@ -954,6 +976,10 @@
   "na": [
    "fsb"
   ],
-  "photos": []
+  "photos": [
+   {
+    "f": "mybswf7m-0.webp"
+   }
+  ]
  }
 ]
