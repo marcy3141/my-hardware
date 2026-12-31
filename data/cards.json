@@ -179,7 +179,14 @@
   "value": 1,
   "perf": 2,
   "added": "2026-12-31",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybrlpem-0.webp"
+   },
+   {
+    "f": "mybrlpsv-1.webp"
+   }
+  ]
  },
  {
   "id": "creative-sound-blaster-vibra-128-pci-128-ct4810",
@@ -194,7 +201,14 @@
   "value": 1,
   "perf": 2,
   "added": "2026-12-31",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybrlfb5-0.webp"
+   },
+   {
+    "f": "mybrlfsz-1.webp"
+   }
+  ]
  },
  {
   "id": "generic-cmp-soundcar10",
@@ -210,6 +224,13 @@
   "value": 2,
   "perf": 1,
   "added": "2026-12-31",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybrkzwl-0.webp"
+   },
+   {
+    "f": "mybrl0do-1.webp"
+   }
+  ]
  }
 ]

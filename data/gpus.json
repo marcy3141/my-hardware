@@ -582,7 +582,14 @@
   "value": 0,
   "perf": 0,
   "added": "2026-12-30",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybrkl5w-0.webp"
+   },
+   {
+    "f": "mybrklmx-1.webp"
+   }
+  ]
  },
  {
   "id": "asus-eah6470m",
@@ -658,6 +665,13 @@
   "value": 2,
   "perf": 2,
   "added": "2026-12-31",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybrk7no-0.webp"
+   },
+   {
+    "f": "mybrk7z2-1.webp"
+   }
+  ]
  }
 ]
