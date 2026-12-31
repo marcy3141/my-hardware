@@ -343,12 +343,19 @@
   ],
   "value": 2,
   "perf": 2,
+  "added": "2026-12-24",
   "notes": {
    "it": "Ottimo muletto.",
    "en": "Great testing card."
   },
-  "photos": [],
-  "added": "2026-12-24"
+  "photos": [
+   {
+    "f": "mybqf0zj-0.webp"
+   },
+   {
+    "f": "mybqf1dv-1.webp"
+   }
+  ]
  },
  {
   "id": "generic-mx440",
@@ -491,8 +498,15 @@
   "value": 5,
   "perf": 4,
   "fav": true,
-  "photos": [],
-  "added": "2026-12-30"
+  "added": "2026-12-30",
+  "photos": [
+   {
+    "f": "mybqeqjm-0.webp"
+   },
+   {
+    "f": "mybqer0l-1.webp"
+   }
+  ]
  },
  {
   "id": "generic-geforce2-mx",
@@ -512,7 +526,14 @@
   "value": 1,
   "perf": 2,
   "added": "2026-12-30",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybqeiy2-0.webp"
+   },
+   {
+    "f": "mybqejce-1.webp"
+   }
+  ]
  },
  {
   "id": "generic-geforce2-mx-200",
@@ -534,7 +555,14 @@
   "value": 0,
   "perf": 0,
   "added": "2026-12-30",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybqe8qh-0.webp"
+   },
+   {
+    "f": "mybqe99f-1.webp"
+   }
+  ]
  },
  {
   "id": "generic-vanta-lt",
@@ -574,7 +602,14 @@
   "value": 1,
   "perf": 1,
   "added": "2026-12-31",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybqdek8-0.webp"
+   },
+   {
+    "f": "mybqdexe-1.webp"
+   }
+  ]
  },
  {
   "id": "pny-geforce-210",
@@ -595,6 +630,13 @@
   "value": 1,
   "perf": 1,
   "added": "2026-12-31",
-  "photos": []
+  "photos": [
+   {
+    "f": "mybqd6qs-0.webp"
+   },
+   {
+    "f": "mybqd73t-1.webp"
+   }
+  ]
  }
 ]
