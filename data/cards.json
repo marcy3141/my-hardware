@@ -195,5 +195,21 @@
   "perf": 2,
   "added": "2026-12-31",
   "photos": []
+ },
+ {
+  "id": "generic-cmp-soundcar10",
+  "brand": "[generic]",
+  "model": "CMP-SOUNDCAR10",
+  "type": "Sound",
+  "chip": "SoundPRO (C-Media) HT8738AM",
+  "slot": "PCI",
+  "features": [
+   "SB16 Emulation",
+   "Hardware OPL3"
+  ],
+  "value": 2,
+  "perf": 1,
+  "added": "2026-12-31",
+  "photos": []
  }
 ]
