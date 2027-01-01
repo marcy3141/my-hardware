@@ -45,7 +45,8 @@
    {
     "f": "mw2ozv7z-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "asus-tuv4x",
@@ -91,7 +92,9 @@
    {
     "f": "mwihe13z-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04",
+  "released": "2001"
  },
  {
   "id": "asus-p2b-f",
@@ -100,7 +103,7 @@
   "rev": "1.00",
   "ff": "ATX",
   "socket": "Slot 1",
-  "chipset": "Intel i440BX",
+  "chipset": "Intel 440BX",
   "fsb": [
    "66",
    "100",
@@ -130,6 +133,8 @@
   "value": 5,
   "perf": 5,
   "fav": true,
+  "released": "1998",
+  "added": "2026-11-04",
   "notes": {
    "it": "Niente divisore 1/2 AGP. A FSB133 serve una scheda AGP che regga 89MHz.",
    "en": "No 1/2 divider for AGP. An 89MHz capable AGP card is required while running at FSB133"
@@ -196,7 +201,9 @@
    {
     "f": "mw2oyxuo-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04",
+  "released": "2002"
  },
  {
   "id": "asus-a7a266-e",
@@ -251,7 +258,9 @@
    {
     "f": "mw2kjhv5-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04",
+  "released": "2001"
  },
  {
   "id": "asus-cuv4x-c",
@@ -295,7 +304,9 @@
    {
     "f": "mw2oykms-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-04",
+  "released": "2001"
  },
  {
   "id": "asus-p5q",
@@ -352,7 +363,9 @@
    {
     "f": "mw43360c-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-05",
+  "released": "2008-06"
  },
  {
   "id": "asus-a7v600-x",
@@ -402,7 +415,9 @@
    {
     "f": "mw433iwb-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-05",
+  "released": "2003"
  },
  {
   "id": "dfi-ca64-ec",
@@ -462,7 +477,8 @@
    {
     "f": "mw433wh3-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-05"
  },
  {
   "id": "aopen-ax63",
@@ -510,7 +526,9 @@
    {
     "f": "mw4r1udq-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-05",
+  "released": "1999"
  },
  {
   "id": "siemens-nixdorf-d1034",
@@ -558,7 +576,8 @@
    {
     "f": "mw55mayj-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-06"
  },
  {
   "id": "msi-ms-7312-k9mm-v",
@@ -601,7 +620,9 @@
    {
     "f": "mw72jt68-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-08",
+  "released": "2007"
  },
  {
   "id": "asrock-k7s41",
@@ -652,7 +673,9 @@
    {
     "f": "mw72jf6m-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-08",
+  "released": "2003"
  },
  {
   "id": "jamicon-mb-km-t5-2",
@@ -701,7 +724,8 @@
    {
     "f": "mw72j3vb-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-08"
  },
  {
   "id": "chaintech-5tdm2-m101",
@@ -750,7 +774,8 @@
    {
     "f": "mw72hh2v-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-08"
  },
  {
   "id": "ecs-p4vxas",
@@ -801,7 +826,9 @@
    {
     "f": "mwbb8za4-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-10",
+  "released": "2002"
  },
  {
   "id": "asus-p5gc-mx-1333",
@@ -855,7 +882,9 @@
    {
     "f": "mwbb9m3p-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-11",
+  "released": "2007"
  },
  {
   "id": "asrock-g41c-s",
@@ -913,7 +942,9 @@
    {
     "f": "mwbb99l4-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-11",
+  "released": "2009"
  },
  {
   "id": "ecs-p4s5a-dx",
@@ -967,7 +998,9 @@
    {
     "f": "mwbb9wdd-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-11",
+  "released": "2002"
  },
  {
   "id": "soyo-sy-6ba",
@@ -1010,7 +1043,8 @@
   "na": [
    "rev"
   ],
-  "photos": []
+  "photos": [],
+  "added": "2026-11-16"
  },
  {
   "id": "asus-a7n8x-deluxe",
@@ -1063,7 +1097,9 @@
    {
     "f": "mwzat098-1.webp"
    }
-  ]
+  ],
+  "added": "2026-11-27",
+  "released": "2002"
  },
  {
   "id": "biostar-g31-m4",
@@ -1112,7 +1148,9 @@
    {
     "f": "my9azjme-1.webp"
    }
-  ]
+  ],
+  "added": "2026-12-24",
+  "released": "2008"
  },
  {
   "id": "asus-p6t",
@@ -1156,6 +1194,8 @@
   "na": [
    "fsb"
   ],
-  "photos": []
+  "photos": [],
+  "added": "2026-12-30",
+  "released": "2008-11"
  }
 ]

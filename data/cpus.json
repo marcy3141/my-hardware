@@ -22,7 +22,8 @@
     "f": "mwihfhlw-0.webp"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "released": "2002"
  },
  {
   "id": "amd-1300",
@@ -46,7 +47,8 @@
     "f": "mw2981go-0.webp"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "released": "2001"
  },
  {
   "id": "intel-celeron-1100a",
@@ -70,7 +72,8 @@
     "f": "mw2b4xuz-0.webp"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "released": "2001"
  },
  {
   "id": "amd-k6-2",
@@ -99,7 +102,8 @@
     "f": "mw2b81mx-0.webp"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "released": "1998"
  },
  {
   "id": "amd-sempron-2800",
@@ -123,7 +127,8 @@
     "f": "mw2jwh6f-0.webp"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "released": "2004-07"
  },
  {
   "id": "intel-celeron-433",
@@ -143,7 +148,8 @@
     "f": "mw2on7ji-0.webp"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "released": "1999-01"
  },
  {
   "id": "intel-celeron-500",
@@ -163,7 +169,8 @@
     "f": "mw2ootnl-0.webp"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "released": "1999-03"
  },
  {
   "id": "intel-pentium-iii-800eb",
@@ -183,7 +190,8 @@
     "f": "mw434xgy-0.webp"
    }
   ],
-  "added": "2026-11-05"
+  "added": "2026-11-05",
+  "released": "1999-12"
  },
  {
   "id": "intel-core-2-quad-q9550",
@@ -204,7 +212,8 @@
     "f": "mw55fswm-0.webp"
    }
   ],
-  "added": "2026-11-05"
+  "added": "2026-11-05",
+  "released": "2008-03"
  },
  {
   "id": "intel-pentium-iii-600eb",
@@ -224,7 +233,8 @@
     "f": "mw434nd6-0.webp"
    }
   ],
-  "added": "2026-11-05"
+  "added": "2026-11-05",
+  "released": "1999-10"
  },
  {
   "id": "intel-celeron-1000",
@@ -244,7 +254,8 @@
     "f": "mw434fds-0.webp"
    }
   ],
-  "added": "2026-11-05"
+  "added": "2026-11-05",
+  "released": "2001"
  },
  {
   "id": "amd-k6-2-mw71kbx2",
@@ -266,7 +277,8 @@
     "f": "mw72n4nw-0.webp"
    }
   ],
-  "added": "2026-11-08"
+  "added": "2026-11-08",
+  "released": "1998-05"
  },
  {
   "id": "amd-sempron-2400",
@@ -286,7 +298,8 @@
     "f": "mw72oen0-0.webp"
    }
   ],
-  "added": "2026-11-08"
+  "added": "2026-11-08",
+  "released": "2004-07"
  },
  {
   "id": "amd-athlon-64-x2",
@@ -307,7 +320,8 @@
    {
     "f": "mw72ophl-0.webp"
    }
-  ]
+  ],
+  "released": "2006"
  },
  {
   "id": "intel-pentium-dual-core-e5400",
@@ -327,7 +341,8 @@
     "f": "mwbbwcy8-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2009"
  },
  {
   "id": "intel-pentium-iii-1000eb",
@@ -348,7 +363,8 @@
     "f": "mwbbvzh6-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2000-03"
  },
  {
   "id": "intel-core-2-duo-e6400",
@@ -368,7 +384,8 @@
     "f": "mwbbvs1r-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2006-07"
  },
  {
   "id": "intel-pentium-4-1-4",
@@ -388,7 +405,8 @@
     "f": "mwbbvit6-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2000-11"
  },
  {
   "id": "intel-xeon-e5310",
@@ -411,7 +429,8 @@
     "f": "mwcj78vn-1.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2007-03"
  },
  {
   "id": "intel-pentium-dual-core-e2140",
@@ -434,7 +453,8 @@
     "f": "mwcj8d1a-1.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2007"
  },
  {
   "id": "intel-pentium-dual-core-e5700",
@@ -454,7 +474,8 @@
     "f": "mwcj9xyp-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2010"
  },
  {
   "id": "intel-pentium-dual-core-e5500",
@@ -474,7 +495,8 @@
     "f": "mwcj9npt-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2010"
  },
  {
   "id": "intel-pentium-dual-core-e2160",
@@ -494,7 +516,8 @@
     "f": "mwcj8wzx-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2007"
  },
  {
   "id": "intel-pentium-dual-core-e2180",
@@ -514,7 +537,8 @@
     "f": "mwcj9a7k-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2007"
  },
  {
   "id": "intel-celeron-430",
@@ -534,7 +558,8 @@
     "f": "mwcosfn1-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2007-06"
  },
  {
   "id": "intel-core-2-quad-q6600",
@@ -558,7 +583,8 @@
     "f": "mwcoszmm-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2007-01"
  },
  {
   "id": "intel-core-2-quad-q8200",
@@ -578,7 +604,8 @@
     "f": "mwcotfg2-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2008"
  },
  {
   "id": "intel-pentium-4-530j",
@@ -598,7 +625,8 @@
     "f": "mwcoulu3-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2004"
  },
  {
   "id": "intel-pentium-4-630",
@@ -618,7 +646,8 @@
     "f": "mwcouwu4-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2005-02"
  },
  {
   "id": "intel-pentium-4-517",
@@ -638,7 +667,8 @@
     "f": "mwcov82q-0.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2005"
  },
  {
   "id": "intel-core-2-duo-e7400",
@@ -670,7 +700,8 @@
     "f": "mwcovqf9-4.webp"
    }
   ],
-  "added": "2026-11-11"
+  "added": "2026-11-11",
+  "released": "2008"
  },
  {
   "id": "intel-pentium-4",
@@ -690,7 +721,8 @@
     "f": "mwdpamti-0.webp"
    }
   ],
-  "added": "2026-11-12"
+  "added": "2026-11-12",
+  "released": "2003"
  },
  {
   "id": "intel-pentium-4-2666",
@@ -710,7 +742,8 @@
     "f": "mwdpawlr-0.webp"
    }
   ],
-  "added": "2026-11-12"
+  "added": "2026-11-12",
+  "released": "2002"
  },
  {
   "id": "intel-pentium-4-2800",
@@ -733,7 +766,8 @@
     "f": "mwihh88j-0.webp"
    }
   ],
-  "added": "2026-11-12"
+  "added": "2026-11-12",
+  "released": "2002"
  },
  {
   "id": "intel-pentium-4-2400",
@@ -748,6 +782,8 @@
   "sspec": "SL6RZ",
   "value": 2,
   "perf": 2,
+  "released": "2002",
+  "added": "2026-11-12",
   "photos": [
    {
     "f": "mwdpbqt2-0.webp"
@@ -755,8 +791,7 @@
    {
     "f": "mwihglgv-0.webp"
    }
-  ],
-  "added": "2026-11-12"
+  ]
  },
  {
   "id": "intel-celeron",
@@ -776,7 +811,8 @@
     "f": "mwdpby5g-0.webp"
    }
   ],
-  "added": "2026-11-12"
+  "added": "2026-11-12",
+  "released": "2002-05"
  },
  {
   "id": "intel-pentium-4-m",
@@ -800,7 +836,8 @@
     "f": "mwihhifq-0.webp"
    }
   ],
-  "added": "2026-11-16"
+  "added": "2026-11-16",
+  "released": "2002"
  },
  {
   "id": "intel-pentium-m",
@@ -820,7 +857,8 @@
     "f": "mwihhsm2-0.webp"
    }
   ],
-  "added": "2026-11-16"
+  "added": "2026-11-16",
+  "released": "2003-03"
  },
  {
   "id": "intel-core-i3-2120",
@@ -842,7 +880,8 @@
     "f": "mwihiybm-0.webp"
    }
   ],
-  "added": "2026-11-16"
+  "added": "2026-11-16",
+  "released": "2011"
  },
  {
   "id": "intel-core-i3-7100",
@@ -864,7 +903,8 @@
     "f": "mwihj8s0-0.webp"
    }
   ],
-  "added": "2026-11-16"
+  "added": "2026-11-16",
+  "released": "2017-01"
  },
  {
   "id": "amd-sempron-le-1200",
