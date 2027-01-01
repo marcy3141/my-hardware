@@ -15,7 +15,7 @@ if(!EM){n.insertAdjacentHTML("beforeend",`<button id="em" style="margin-left:aut
 n.insertAdjacentHTML("beforeend",`<button id="em" class="on" style="margin-left:auto">${xt("done")}</button>${np()?`<button id="pb">${xt("pend")} (${np()})</button>`:""}<button id="cm">${xt("comp")}</button><button id="st">${xt("sett")}</button><button id="lo">${xt("out")}</button>`);
 $("#em").onclick=()=>{EM=0;render()};$("#lo").onclick=()=>{TK="";try{sessionStorage.removeItem("tk")}catch(e){}EM=0;render()};if(np())$("#pb").onclick=pend;$("#st").onclick=sett;$("#cm").onclick=compl;
 if(r.id){m.insertAdjacentHTML("afterbegin",`<p><button id="b1">${xt("edit")}</button> <button id="b2">${xt("del")}</button></p>`);$("#b1").onclick=()=>form(r.sec,D[r.sec].find(e=>e.id===r.id));$("#b2").onclick=()=>rm(r.sec,r.id)}
-else{m.insertAdjacentHTML("afterbegin",`<p><button id="b1">+ ${xt("nw")}</button></p>`);$("#b1").onclick=()=>form(r.sec)}}
+else if(r.sec!=="stats"){m.insertAdjacentHTML("afterbegin",`<p><button id="b1">+ ${xt("nw")}</button></p>`);$("#b1").onclick=()=>form(r.sec)}}
 function login(){if(TK)return enter();
 $("#main").innerHTML=`<p>${xt("tok")}</p><div class="bar"><input id="tk" type="password" autocomplete="off"><button id="go">${xt("login")}</button></div><p id="er"></p>`;
 $("#go").onclick=async()=>{TK=$("#tk").value.trim();try{await gh("");try{sessionStorage.setItem("tk",TK)}catch(e){}enter()}catch(e){TK="";$("#er").textContent=xt("bad")}}}
@@ -27,7 +27,7 @@ if(f.t==="counts"||f.t==="list")return`<fieldset id="cr_${f.k}"><legend>${esc(f[
 if(f.tr)return cfg.langs.map(l=>`<label>${esc(f[lang])} (${l.toUpperCase()})<textarea id="${id}_${l}" rows="3">${esc((v&&v[l])||"")}</textarea></label>`).join("");
 if(f.t==="ref")return`<label>${esc(f[lang])}<select id="${id}"><option value="">—</option>${[...D[f.ref]].sort((a,b)=>ttl(a).localeCompare(ttl(b))).map(e=>`<option value="${esc(e.id)}"${v===e.id?" selected":""}>${esc(ttl(e))}</option>`).join("")}</select></label>`;
 if(f.t==="clock"){const o=x[f.k+"_oc"];return`<fieldset><legend>${esc(f[lang])}</legend><input id="${id}" type="number" step="any" value="${v??""}"> <label><input type="checkbox" id="${id}_c"${o!=null?" checked":""}> ${xt("oc")}</label> <input id="${id}_o" type="number" step="any" value="${o??""}" placeholder="${xt("ocv")}"></fieldset>`}
-if(f.t==="month"||f.t==="date")return`<label>${esc(f[lang])}<input id="${id}" type="${f.t}" value="${esc(v||(f.k==="added"&&nw?new Date().toLocaleDateString("sv"):""))}"></label>`;
+if(f.t==="month"||f.t==="date")return`<label>${esc(f[lang])}<input id="${id}" type="${f.t==="month"?"text":f.t}" placeholder="${f.t==="month"?"MM/AAAA":""}" value="${esc(f.t==="month"?fmtM(v):v||(f.k==="added"&&nw?new Date().toLocaleDateString("sv"):""))}"></label>`;
 if(f.t==="scores")return`<fieldset id="cr_${f.k}"><legend>${esc(f[lang])}</legend><div>${(v||[]).map(srow).join("")}</div><button type="button" data-add="${f.k}">+</button><datalist id="dl_${f.k}">${[...new Set((D.builds||[]).flatMap(b=>(b.scores||[]).map(s=>s.n)))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist></fieldset>`;
 if(f.t==="long"&&!f.tr)return`<label>${esc(f[lang])}<textarea id="${id}" rows="3">${esc(v||"")}</textarea></label>`;
 if(f.t==="stars")return`<label>${esc(f[lang])}<select id="${id}"><option value="">—</option>${[0,1,2,3,4,5].map(n=>`<option${v===n?" selected":""}>${n}</option>`).join("")}</select></label>`;if(f.t==="bool")return`<label><input type="checkbox" id="${id}"${v?" checked":""}> ${esc(f[lang])}</label>`;return`<label>${esc(f[lang])}<input id="${id}" ${f.f||f.o?`list="dl_${f.k}"`:""} type="${f.t==="number"?"number":"text"}" value="${esc(Array.isArray(v)?v.join(", "):v??"")}"></label>${f.f||f.o?dl(f):""}`};
@@ -38,6 +38,7 @@ const sync=()=>{F.filter(f=>f.dep).forEach(f=>{const s=$("#f_"+f.dep.k),el=$("#f
 $("#fm").onsubmit=async e=>{e.preventDefault();const o={id:x.id};
 F.forEach(f=>{if(f.dep&&$("#f_"+f.k)&&$("#f_"+f.k).disabled)return;if(f.t==="counts"||f.t==="list"){const a=[...document.querySelectorAll(`#cr_${f.k} .bar`)].map(b=>({n:b.querySelector(".cn").value.trim(),c:+(b.querySelector(".cc")||{}).value||1})).filter(i=>i.n).map(i=>f.t==="list"?i.n:i);if(a.length)o[f.k]=a}
 else if(f.tr){const t={};cfg.langs.forEach(l=>{const v=$(`#f_${f.k}_${l}`).value.trim();if(v)t[l]=v});if(Object.keys(t).length)o[f.k]=t}
+else if(f.t==="month"){const m=parseM($("#f_"+f.k).value);if(m)o[f.k]=m}
 else if(f.t==="clock"){const b=$("#f_"+f.k).value,c=$("#f_"+f.k+"_c").checked,w=$("#f_"+f.k+"_o").value;if(b!=="")o[f.k]=+b;if(c&&w!=="")o[f.k+"_oc"]=+w}
 else if(f.t==="scores"){const a=[...document.querySelectorAll(`#cr_${f.k} .bar`)].map(b=>({n:b.querySelector(".cn").value.trim(),s:b.querySelector(".cs").value})).filter(i=>i.n&&i.s!=="").map(i=>({n:i.n,s:+i.s}));if(a.length)o[f.k]=a}
 else if(f.t==="bool"){if($("#f_"+f.k).checked)o[f.k]=true}else{const v=$("#f_"+f.k).value.trim();if(v!=="")o[f.k]=f.t==="tags"?v.split(",").map(s=>s.trim()).filter(Boolean):f.t==="number"||f.t==="stars"?+v:v}});

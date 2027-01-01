@@ -98,3 +98,4 @@ html[data-theme=dos] button.ib{background-image:none}
 [data-theme=xp]{--ib:32px;--ibt:22px;--i-vd:url(icons/xp/vd.png);--i-vf:url(icons/xp/vf.png);--i-up:url(icons/xp/up.png);--i-lk:url(icons/xp/lk.png);--i-lg:url(icons/xp/lg.png);--i-rs:url(icons/xp/rs.png);}
 html[data-theme=xp] button.ib{image-rendering:auto}
 .best{background:#ff0;color:#000;padding:0 3px;font-weight:bold}.gain{color:#080}[data-theme=dos] .best{background:#ff5}[data-theme=dos] .gain{color:#5f5}
+.sb{display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;margin:1px 0}.sl{width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbar{flex:1;height:10px;background:rgba(0,0,0,.15)}.sbar i{display:block;height:100%;background:var(--sel,#000080)}.sn{width:32px;text-align:right}[data-theme=dos] .sbar{height:1lh}[data-theme=dos] .sb{margin:0}
