@@ -107,7 +107,7 @@ $("#main").innerHTML=`<div class="bar">${vbar(FK)}</div><div class="w31"><div cl
 const open=el=>{if(el.dataset.a)location.hash="#/"+r.sec+(val===null?"":"?v=f&g="+g.k);else if(el.dataset.d)location.hash=`#/${r.sec}?f.${g.k}=${encodeURIComponent(el.dataset.d)}`;else location.hash=`#/${r.sec}/${encodeURIComponent(el.dataset.id)}`};let last=0;
 document.querySelectorAll(".fi31").forEach(el=>{el.onclick=()=>{const was=el.classList.contains("sel"),n=Date.now();document.querySelectorAll(".fi31.sel").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");if(was&&n-last<700)open(el);last=n};el.ondblclick=()=>open(el)})}
 
-const VER="20261231";let AD={},RL={};
+const VER="20270101";let AD={},RL={};
 const ent=(s,id)=>(D[s]||[]).find(e=>e.id===id),ttl=x=>x.name||((x.brand||"")+" "+(x.model||"")).trim(),sk=(f,x)=>f.t==="month"?parseM(x[f.k]):f.t==="date"?(x[f.k]||""):val(f,x[f.k]);
 const gain=(b,o)=>b&&o!=null?(o>=b?"+":"")+((o-b)/b*100).toFixed(1)+"%":"";
 const refh=(f,v)=>{if(!v)return"";const e=ent(f.ref,v);return e?`<a href="#/${f.ref}/${encodeURIComponent(v)}">${esc(ttl(e))}</a>`:esc(v)+" ?"};
@@ -123,7 +123,7 @@ const fmtM=v=>{const p=parseM(v);return p.length===4?p:p?p.slice(5)+"/"+p.slice(
 const cnt=(s,f)=>{const c={};D[s].forEach(x=>flat(f,x[f.k]).forEach(v=>c[v]=(c[v]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
 const bars=(s,k)=>{const f=sch[s].find(f=>f.k===k),e=cnt(s,f),m=Math.max(1,...e.map(x=>x[1]));return`<h4>${esc(t(s))} · ${esc(f[lang])}</h4>`+e.map(([v,n])=>`<a class="sb" href="#/${s}?f.${k}=${encodeURIComponent(v)}"><span class="sl">${esc(v)}</span><span class="sbar"><i style="width:${n/m*100}%"></i></span><span class="sn">${n}</span></a>`).join("")};
 const lab=(s,id)=>id?ttl(ent(s,id)||{name:id}):"";
-const top=(k,n)=>{const L=[];cfg.sections.filter(s=>s!=="builds").forEach(s=>D[s].forEach(x=>{if(x[k]!==undefined)L.push([x[k],s,x])}));L.sort((a,b)=>b[0]-a[0]);return L.slice(0,n).map(([v,s,x])=>`<li>${stars(v)} <a href="#/${s}/${encodeURIComponent(x.id)}">${esc(ttl(x))}</a></li>`).join("")};
+const topL=(k,n)=>{const L=[];cfg.sections.filter(s=>s!=="builds").forEach(s=>D[s].forEach(x=>{if(x[k]!==undefined)L.push([x[k],s,x])}));L.sort((a,b)=>b[0]-a[0]);return L.slice(0,n).map(([v,s,x])=>`<li>${stars(v)} <a href="#/${s}/${encodeURIComponent(x.id)}">${esc(ttl(x))}</a></li>`).join("")};
 function stats(){const S0=cfg.sections.filter(s=>s!=="builds");
 const ov=S0.map(s=>`<tr><td>${esc(t(s))}</td><td>${D[s].length}</td><td>${D[s].filter(x=>done(s,x)).length}</td><td>${D[s].reduce((a,x)=>a+(x.photos||[]).length,0)}</td></tr>`).join("");
 const so={};[["boards",0],["cpus",1]].forEach(([s,i])=>D[s].forEach(x=>String(x.socket||"").split("+").map(v=>v.trim()).filter(Boolean).forEach(v=>(so[v]=so[v]||[0,0])[i]++)));
@@ -132,7 +132,7 @@ const hist=n=>[0,1,2,3,4,5].map(i=>`${i}★ ${S0.reduce((a,s)=>a+D[s].filter(x=>
 $("#main").innerHTML=`<h3>${esc(t("ov"))}</h3><div class="tw"><table><thead><tr><th></th><th>${esc(t("nvoci"))}</th><th>${esc(t("ncompl"))}</th><th>${esc(t("nphoto"))}</th></tr></thead><tbody>${ov}</tbody></table></div>
 <h3>${esc(t("dist"))}</h3>${bars("boards","brand")+bars("boards","socket")+bars("boards","chipset")+bars("cpus","socket")+bars("cpus","brand")+bars("gpus","ramtype")+bars("cards","type")}
 <h3>${esc(t("cov"))}</h3><div class="tw"><table><thead><tr><th>Socket/Slot</th><th>${esc(t("boards"))}</th><th>${esc(t("cpus"))}</th></tr></thead><tbody>${cov}</tbody></table></div>
-<h3>${esc(t("tops"))}</h3><p>${esc(t("vlabel"))}: ${hist("value")}<br>${esc(t("plabel"))}: ${hist("perf")}</p><h4>${esc(t("vlabel"))}</h4><ol>${top("value",5)}</ol><h4>${esc(t("plabel"))}</h4><ol>${top("perf",5)}</ol>`+lbHtml();lbWire()}
+<h3>${esc(t("tops"))}</h3><p>${esc(t("vlabel"))}: ${hist("value")}<br>${esc(t("plabel"))}: ${hist("perf")}</p><h4>${esc(t("vlabel"))}</h4><ol>${topL("value",5)}</ol><h4>${esc(t("plabel"))}</h4><ol>${topL("perf",5)}</ol>`+lbHtml();lbWire()}
 const eff=(b,k)=>b[k+"_oc"]??b[k];
 const cpuMhz=b=>eff(b,"clk_cpu")??(ent("cpus",b.cpu)||{}).mhz,gpuYear=b=>((ent("gpus",b.gpu)||{}).released||"").slice(0,4);
 function lbHtml(){const B=D.builds||[],N=[...new Set(B.flatMap(b=>(b.scores||[]).map(s=>s.n)))].sort();if(!N.length)return"";
