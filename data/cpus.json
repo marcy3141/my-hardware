@@ -1047,7 +1047,14 @@
   "perf": 4,
   "released": "1998-08",
   "added": "2027-01-02",
-  "photos": []
+  "photos": [
+   {
+    "f": "myejj5ip-0.webp"
+   },
+   {
+    "f": "myejj5s7-1.webp"
+   }
+  ]
  },
  {
   "id": "intel-pentium-ii",
@@ -1068,7 +1075,11 @@
    "it": "Il primo processore FSB100 di Intel.",
    "en": "The first FSB100 Intel processor."
   },
-  "photos": []
+  "photos": [
+   {
+    "f": "myejsnj0-0.webp"
+   }
+  ]
  },
  {
   "id": "intel-pentium-iii-450",
@@ -1085,7 +1096,11 @@
   "perf": 3,
   "released": "1999-02",
   "added": "2027-01-02",
-  "photos": []
+  "photos": [
+   {
+    "f": "myejkto2-0.webp"
+   }
+  ]
  },
  {
   "id": "intel-pentium-ii-350",
@@ -1102,12 +1117,16 @@
   "perf": 3,
   "released": "1998-04",
   "added": "2027-01-02",
-  "photos": []
+  "photos": [
+   {
+    "f": "myejmatm-0.webp"
+   }
+  ]
  },
  {
   "id": "intel-pentium-ii-myeja0s5",
   "brand": "Intel",
-  "model": "Pentium II",
+  "model": "Pentium II 400",
   "family": "Deschutes",
   "stepping": "B0",
   "socket": "Slot 1",
@@ -1119,6 +1138,10 @@
   "perf": 3,
   "released": "1998-04",
   "added": "2027-01-02",
-  "photos": []
+  "photos": [
+   {
+    "f": "myejsdee-0.webp"
+   }
+  ]
  }
 ]
