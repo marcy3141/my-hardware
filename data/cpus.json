@@ -79,11 +79,15 @@
   "id": "amd-k6-2",
   "brand": "AMD",
   "model": "K6-2",
+  "family": "Chomper Extended",
+  "stepping": "C",
   "socket": "Socket 7",
   "fsb": "100",
   "vcore": "2.2V",
   "value": 4,
   "perf": 4,
+  "released": "1998",
+  "added": "2026-11-04",
   "warning": {
    "it": "De-liddato. Raffreddare adeguatamente.",
    "en": "Delidded. Cool adequately."
@@ -101,9 +105,7 @@
    {
     "f": "mw2b81mx-0.webp"
    }
-  ],
-  "added": "2026-11-04",
-  "released": "1998"
+  ]
  },
  {
   "id": "amd-sempron-2800",
@@ -412,6 +414,7 @@
   "id": "intel-xeon-e5310",
   "brand": "Intel",
   "model": "Xeon E5310",
+  "qty": 2,
   "family": "Cloverdale",
   "stepping": "G0",
   "socket": "LGA 771",
@@ -421,6 +424,8 @@
   "sspec": "SLAEM",
   "value": 1,
   "perf": 0,
+  "released": "2007-03",
+  "added": "2026-11-11",
   "photos": [
    {
     "f": "mwcj78fy-0.webp"
@@ -428,14 +433,13 @@
    {
     "f": "mwcj78vn-1.webp"
    }
-  ],
-  "added": "2026-11-11",
-  "released": "2007-03"
+  ]
  },
  {
   "id": "intel-pentium-dual-core-e2140",
   "brand": "Intel",
   "model": "Pentium Dual Core E2140",
+  "qty": 2,
   "family": "Allendale",
   "stepping": "M0",
   "socket": "LGA 775",
@@ -445,6 +449,8 @@
   "sspec": "SLA93",
   "value": 0,
   "perf": 2,
+  "released": "2007",
+  "added": "2026-11-11",
   "photos": [
    {
     "f": "mwcj8cok-0.webp"
@@ -452,9 +458,7 @@
    {
     "f": "mwcj8d1a-1.webp"
    }
-  ],
-  "added": "2026-11-11",
-  "released": "2007"
+  ]
  },
  {
   "id": "intel-pentium-dual-core-e5700",
@@ -674,6 +678,7 @@
   "id": "intel-core-2-duo-e7400",
   "brand": "Intel",
   "model": "Core 2 Duo E7400",
+  "qty": 5,
   "family": "Wolfdale",
   "stepping": "R0",
   "socket": "LGA 775",
@@ -683,6 +688,8 @@
   "sspec": "SLGQ8, SL9BY",
   "value": 1,
   "perf": 4,
+  "released": "2008",
+  "added": "2026-11-11",
   "photos": [
    {
     "f": "mwcovp60-0.webp"
@@ -699,9 +706,7 @@
    {
     "f": "mwcovqf9-4.webp"
    }
-  ],
-  "added": "2026-11-11",
-  "released": "2008"
+  ]
  },
  {
   "id": "intel-pentium-4",
@@ -749,6 +754,7 @@
   "id": "intel-pentium-4-2800",
   "brand": "Intel",
   "model": "Pentium 4 2800",
+  "qty": 2,
   "family": "Northwood",
   "stepping": "D1",
   "socket": "Socket 478",
@@ -758,6 +764,8 @@
   "sspec": "SL6PF",
   "value": 2,
   "perf": 2,
+  "released": "2002",
+  "added": "2026-11-12",
   "photos": [
    {
     "f": "mwdpb5qj-0.webp"
@@ -765,14 +773,13 @@
    {
     "f": "mwihh88j-0.webp"
    }
-  ],
-  "added": "2026-11-12",
-  "released": "2002"
+  ]
  },
  {
   "id": "intel-pentium-4-2400",
   "brand": "Intel",
   "model": "Pentium 4 2400",
+  "qty": 2,
   "family": "Northwood",
   "stepping": "C1",
   "socket": "Socket 478",
@@ -932,6 +939,7 @@
   "id": "amd-sempron-64",
   "brand": "AMD",
   "model": "Sempron 64",
+  "qty": 2,
   "family": "Manila",
   "stepping": "F2",
   "socket": "AM2",
@@ -957,6 +965,7 @@
   "id": "amd-athlon-64-1640b",
   "brand": "AMD",
   "model": "Athlon 64 1640B (LE)",
+  "qty": 2,
   "family": "Lima",
   "stepping": "G2",
   "socket": "AM2",
