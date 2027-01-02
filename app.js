@@ -3,6 +3,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let cfg,sch,I={},D={},lang,S,ST={},LC;
 const t=k=>I[lang][k]||k;
 const tr=v=>{if(!v||typeof v!=="object"||Array.isArray(v))return{x:v??"",m:0};if(v[lang])return{x:v[lang],m:0};const o=cfg.langs.find(l=>v[l]);return{x:o?v[o]:"",m:!!o}};
+const qt=x=>x.qty||1,sum=a=>a.reduce((n,x)=>n+qt(x),0),xq=x=>qt(x)>1?" ×"+qt(x):"";
 const cn=i=>typeof i==="string"?{n:i,c:1}:i;
 const val=(f,v)=>f.t==="counts"?(v||[]).map(cn).map(i=>i.c+"× "+i.n).join(", "):f.t==="stars"?(v===undefined?"":"★".repeat(v)+"☆".repeat(5-v)):f.t==="bool"?(v?"♥":""):f.t==="month"?fmtM(v):f.t==="date"?(v?v.slice(8)+"/"+v.slice(5,7)+"/"+v.slice(0,4):""):f.t==="ref"?(e=>e?ttl(e):v?`(${v})`:"")(ent(f.ref,v)):f.t==="scores"?(v||[]).map(i=>i.n+": "+i.s).join(", "):Array.isArray(v)?v.join(", "):f.tr?tr(v).x:v??"";
 const flat=(f,v)=>f.t==="counts"?(v||[]).map(i=>cn(i).n):f.t==="bool"?(v?["♥"]:[]):f.t==="tags"||f.t==="list"?(v||[]):(v===undefined||v===""?[]:[String(v)]);
@@ -26,8 +27,8 @@ return F.every(f=>!S.f[f.k]||flat(f,x[f.k]).includes(S.f[f.k]))});
 const sf=C.find(f=>f.k===S.s);if(sf){const m=S.d==="a"?1:-1;rows=[...rows].sort((a,b)=>m*(sf.t==="number"||sf.t==="stars"?(a[sf.k]??-1)-(b[sf.k]??-1):String(sk(sf,a)).localeCompare(String(sk(sf,b)),undefined,{numeric:true})))}
 $("thead").innerHTML="<tr>"+C.map(f=>`<th data-k="${f.k}">${esc(f[lang])}${S.s===f.k?(S.d==="a"?" ▲":" ▼"):""}</th>`).join("")+"</tr>";
 document.querySelectorAll("th").forEach(h=>h.onclick=()=>{S.d=S.s===h.dataset.k&&S.d==="a"?"d":"a";S.s=h.dataset.k;upd()});
-$("tbody").innerHTML=rows.length?rows.map(x=>"<tr>"+C.map(f=>{let v=fh(f,x[f.k],x);if(f.k==="model"||f.link)v=`<a href="#/${S.sec}/${encodeURIComponent(x.id)}">${v}</a>`+(x.fav?" "+HR:"")+(done(S.sec,x)?" "+CK():"")+(tr(x.warning).x?`<span class="badge" title="${esc(tr(x.warning).x)}">!</span>`:"");return`<td>${v}</td>`}).join("")+"</tr>").join(""):`<tr><td colspan="${C.length}">${esc(t("empty"))}</td></tr>`;
-$("#n").textContent=`${rows.length}/${D[S.sec].length}`;
+$("tbody").innerHTML=rows.length?rows.map(x=>"<tr>"+C.map(f=>{let v=fh(f,x[f.k],x);if(f.k==="model"||f.link)v=`<a href="#/${S.sec}/${encodeURIComponent(x.id)}">${v}</a>`+(x.fav?" "+HR:"")+xq(x)+(done(S.sec,x)?" "+CK():"")+(tr(x.warning).x?`<span class="badge" title="${esc(tr(x.warning).x)}">!</span>`:"");return`<td>${v}</td>`}).join("")+"</tr>").join(""):`<tr><td colspan="${C.length}">${esc(t("empty"))}</td></tr>`;
+$("#n").textContent=`${sum(rows)}/${sum(D[S.sec])}`;
 const p=new URLSearchParams();if(S.q)p.set("q",S.q);if(S.s){p.set("s",S.s);p.set("d",S.d)}Object.entries(S.f).forEach(([k,v])=>v&&p.set("f."+k,v));
 history.replaceState(null,"","#/"+S.sec+(p.toString()?"?"+p:""))}
 const md=s=>esc(s).split(/\n{2,}/).map(p=>"<p>"+p.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")+"</p>").join("");
@@ -70,7 +71,7 @@ const u=$("#up");if(u)u.onclick=()=>go("?v=f&g="+u.dataset.g)}
 function folders(r,FK){const g=FK.find(f=>f.k===S.g)||FK[0],G={};S.g=g.k;if(tcOn())return tcFolders(r,FK,g);if(isW31())return w31List(r,FK,g,null);
 D[r.sec].forEach(x=>{const vs=flat(g,x[g.k]);(vs.length?vs:[""]).forEach(v=>(G[v]=G[v]||[]).push(x))});
 const ks=Object.keys(G).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-$("#main").innerHTML=`<div class="bar">${vbar(FK)}</div><div class="fds">${ks.map(k=>`<div class="fd" tabindex="0" data-v="${esc(k)}"><i class="fi"></i><span>${esc(k||t("none2"))}</span><small>${G[k].length}</small></div>`).join("")}</div>`;
+$("#main").innerHTML=`<div class="bar">${vbar(FK)}</div><div class="fds">${ks.map(k=>`<div class="fd" tabindex="0" data-v="${esc(k)}"><i class="fi"></i><span>${esc(k||t("none2"))}</span><small>${sum(G[k])}</small></div>`).join("")}</div>`;
 vwire(FK);
 const open=el=>{if(el.dataset.v)location.hash=`#/${r.sec}?f.${g.k}=${encodeURIComponent(el.dataset.v)}`};let last=0;
 document.querySelectorAll(".fd").forEach(el=>{el.onclick=()=>{const was=el.classList.contains("sel"),n=Date.now();document.querySelectorAll(".fd.sel").forEach(e=>e.classList.remove("sel"));el.classList.add("sel");if(was&&n-last<700)open(el);last=n};el.ondblclick=()=>open(el);el.onkeydown=e=>{if(e.key==="Enter")open(el);if(e.key===" "){e.preventDefault();el.click()}}})}
@@ -80,7 +81,7 @@ const vbar=FK=>{if(!FK.length)return"";const a=S.v==="f"?null:FK.find(f=>S.f[f.k
 return ib("vd","vd",t("vdef"),S.v!=="f"&&!a)+ib("vf","vf",t("vfold"),S.v==="f")+`<select id="gs"${S.v==="f"?"":" disabled"}>${FK.map(f=>`<option value="${f.k}"${S.g===f.k?" selected":""}>${esc(f[lang])}</option>`).join("")}</select>`+(a?ib("up","up",t("up"),0).replace('<button id="up"','<button id="up" data-g="'+a.k+'"')+`<span class="crumb">${esc(a[lang])}: ${esc(S.f[a.k])}</span>`:"")};
 let TC=null,cc={w:8,h:16};
 const tcOn=()=>document.documentElement.dataset.theme==="dos"&&!matchMedia("(pointer:coarse)").matches;
-function tcFolders(r,FK,g){const G={};D[r.sec].forEach(x=>{const vs=flat(g,x[g.k]);(vs.length?vs:[""]).forEach(v=>G[v]=(G[v]||0)+1)});
+function tcFolders(r,FK,g){const G={};D[r.sec].forEach(x=>{const vs=flat(g,x[g.k]);(vs.length?vs:[""]).forEach(v=>G[v]=(G[v]||0)+qt(x))});
 const ks=Object.keys(G).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
 $("#main").innerHTML=`<div class="bar">${vbar(FK)}</div><div class="tcl">${ks.map((k,i)=>`<div class="tr${i?"":" sel"}" data-v="${esc(k)}"><span class="n">[${esc(k||t("none2"))}]</span><span>${G[k]}</span><span>${esc(t("tcdir"))}</span></div>`).join("")}</div><p class="dim">${esc(t("tchelp"))}</p>`;vwire(FK);TC={r,FK,g}}
 addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const L=[...document.querySelectorAll(".tcl .tr")],k=e.key;
@@ -120,15 +121,15 @@ $("#main").insertAdjacentHTML("beforeend",`<h3>${esc(t("inbuilds"))}</h3><div cl
 
 const parseM=v=>{v=String(v||"").trim();let m;if(m=v.match(/^(\d{4})[-\/.](\d{1,2})$/))return m[1]+"-"+m[2].padStart(2,"0");if(m=v.match(/^(\d{1,2})[-\/.](\d{4})$/))return m[2]+"-"+m[1].padStart(2,"0");if(m=v.match(/^(\d{4})$/))return m[1];return""};
 const fmtM=v=>{const p=parseM(v);return p.length===4?p:p?p.slice(5)+"/"+p.slice(0,4):""};
-const cnt=(s,f)=>{const c={};D[s].forEach(x=>flat(f,x[f.k]).forEach(v=>c[v]=(c[v]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+const cnt=(s,f)=>{const c={};D[s].forEach(x=>flat(f,x[f.k]).forEach(v=>c[v]=(c[v]||0)+qt(x)));return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
 const bars=(s,k)=>{const f=sch[s].find(f=>f.k===k),e=cnt(s,f),m=Math.max(1,...e.map(x=>x[1]));return`<h4>${esc(t(s))} · ${esc(f[lang])}</h4>`+e.map(([v,n])=>`<a class="sb" href="#/${s}?f.${k}=${encodeURIComponent(v)}"><span class="sl">${esc(v)}</span><span class="sbar"><i style="width:${n/m*100}%"></i></span><span class="sn">${n}</span></a>`).join("")};
 const lab=(s,id)=>id?ttl(ent(s,id)||{name:id}):"";
-const topL=(k,n)=>{const L=[];cfg.sections.filter(s=>s!=="builds").forEach(s=>D[s].forEach(x=>{if(x[k]!==undefined)L.push([x[k],s,x])}));L.sort((a,b)=>b[0]-a[0]);return L.slice(0,n).map(([v,s,x])=>`<li>${stars(v)} <a href="#/${s}/${encodeURIComponent(x.id)}">${esc(ttl(x))}</a></li>`).join("")};
+const topL=(k,n)=>{const L=[];cfg.sections.filter(s=>s!=="builds").forEach(s=>D[s].forEach(x=>{if(x[k]!==undefined)L.push([x[k],s,x])}));L.sort((a,b)=>b[0]-a[0]);return L.slice(0,n).map(([v,s,x])=>`<li>${stars(v)} <a href="#/${s}/${encodeURIComponent(x.id)}">${esc(ttl(x))}</a>${xq(x)}</li>`).join("")};
 function stats(){const S0=cfg.sections.filter(s=>s!=="builds");
-const ov=S0.map(s=>`<tr><td>${esc(t(s))}</td><td>${D[s].length}</td><td>${D[s].filter(x=>done(s,x)).length}</td><td>${D[s].reduce((a,x)=>a+(x.photos||[]).length,0)}</td></tr>`).join("");
-const so={};[["boards",0],["cpus",1]].forEach(([s,i])=>D[s].forEach(x=>String(x.socket||"").split("+").map(v=>v.trim()).filter(Boolean).forEach(v=>(so[v]=so[v]||[0,0])[i]++)));
+const ov=S0.map(s=>`<tr><td>${esc(t(s))}</td><td>${sum(D[s])}</td><td>${sum(D[s].filter(x=>done(s,x)))}</td><td>${D[s].reduce((a,x)=>a+(x.photos||[]).length,0)}</td></tr>`).join("");
+const so={};[["boards",0],["cpus",1]].forEach(([s,i])=>D[s].forEach(x=>String(x.socket||"").split("+").map(v=>v.trim()).filter(Boolean).forEach(v=>(so[v]=so[v]||[0,0])[i]+=qt(x))));
 const cov=Object.entries(so).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([k,[b,c]])=>`<tr><td>${esc(k)}</td><td>${b}</td><td>${c}${!b||!c?' <span class="badge">!</span>':""}</td></tr>`).join("");
-const hist=n=>[0,1,2,3,4,5].map(i=>`${i}★ ${S0.reduce((a,s)=>a+D[s].filter(x=>x[n]===i).length,0)}`).join(" · ");
+const hist=n=>[0,1,2,3,4,5].map(i=>`${i}★ ${S0.reduce((a,s)=>a+sum(D[s].filter(x=>x[n]===i)),0)}`).join(" · ");
 $("#main").innerHTML=`<h3>${esc(t("ov"))}</h3><div class="tw"><table><thead><tr><th></th><th>${esc(t("nvoci"))}</th><th>${esc(t("ncompl"))}</th><th>${esc(t("nphoto"))}</th></tr></thead><tbody>${ov}</tbody></table></div>
 <h3>${esc(t("dist"))}</h3>${bars("boards","brand")+bars("boards","socket")+bars("boards","chipset")+bars("cpus","socket")+bars("cpus","brand")+bars("gpus","ramtype")+bars("cards","type")}
 <h3>${esc(t("cov"))}</h3><div class="tw"><table><thead><tr><th>Socket/Slot</th><th>${esc(t("boards"))}</th><th>${esc(t("cpus"))}</th></tr></thead><tbody>${cov}</tbody></table></div>
